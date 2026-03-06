@@ -1,0 +1,13 @@
+import os
+from celery import Celery
+
+# 设置Django设置模块
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'django_xunfei_colossal_ai.settings')
+
+app = Celery('django_xunfei_colossal_ai')
+
+# 使用Django设置配置Celery
+app.config_from_object('django.conf:settings', namespace='CELERY')
+
+# 自动发现任务
+app.autodiscover_tasks()

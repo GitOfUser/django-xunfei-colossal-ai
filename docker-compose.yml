@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  django:
+    image: django-ai:3.0
+    build: .
+    deploy:
+      replicas: 8
+    environment:
+      - CELERY_WORKERS=4
+      - DJANGO_SETTINGS_MODULE=django_xunfei_colossal_ai.settings
+    depends_on:
+      - redis
+    ports:
+      - "8000:8000"
+  
+  redis:
+    image: redis:7.0
+    ports:
+      - "6379:6379"
+  
+  nginx:
+    image: nginx:1.25
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - django
